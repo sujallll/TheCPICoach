@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: #fff;
+  color: #0A0A0A;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #FF1A1A; border-radius: 2px; }
+
+/* ─── Container ─── */
+.container-xl {
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+@media (min-width: 768px) {
+  .container-xl { padding-left: 40px; padding-right: 40px; }
+}
+@media (min-width: 1024px) {
+  .container-xl { padding-left: 64px; padding-right: 64px; }
+}
+
+/* ─── Section padding ─── */
+.section-py {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+@media (min-width: 768px) {
+  .section-py { padding-top: 80px; padding-bottom: 80px; }
+}
+@media (min-width: 1024px) {
+  .section-py { padding-top: 120px; padding-bottom: 120px; }
+}
+
+/* ─── Typography ─── */
+.hero-heading {
+  font-size: clamp(2.5rem, 4.8vw, 4.5rem); /* 40px → 72px */
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+.section-heading {
+  font-size: clamp(2rem, 3.2vw, 3rem); /* 32px → 48px */
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.sub-heading {
+  font-size: 1.25rem; /* 20px */
+  font-weight: 600;
+  line-height: 1.4;
+}
+.body-text {
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.75;
+  color: rgba(10,10,10,0.55);
+}
+.card-title {
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 700;
+  line-height: 1.4;
+}
+.card-body {
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.65;
+  color: rgba(10,10,10,0.45);
+}
+.label-text {
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ─── Grid backgrounds ─── */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,26,26,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,26,26,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.grid-bg-dark {
+  background-image:
+    linear-gradient(rgba(255,26,26,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,26,26,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ─── Marquee ─── */
+@keyframes marquee-ltr {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-rtl {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+.marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 40s linear infinite;
+}
+.marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 34s linear infinite;
+}
+.marquee-ltr:hover,
+.marquee-rtl:hover { animation-play-state: paused; }
+
+/* ─── Misc utilities ─── */
+.card-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+  border-color: rgba(255,26,26,0.25);
+}
+.red-glow {
+  box-shadow: 0 0 48px rgba(255,26,26,0.25), 0 0 96px rgba(255,26,26,0.1);
+}
