@@ -43,7 +43,7 @@ export default function Navbar() {
       animate={{ y: 0,   opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="fixed top-0 left-0 right-0 z-50 flex justify-center"
-      style={{ paddingTop: "20px", paddingLeft: "20px", paddingRight: "20px" }}
+      style={{ paddingTop: "14px", paddingLeft: "14px", paddingRight: "14px" }}
     >
       {/*
         Spec:
@@ -54,9 +54,9 @@ export default function Navbar() {
       <div
         className="relative flex items-center justify-between transition-all duration-500"
         style={{
-          width: "85%",
+          width: "92%",
           maxWidth: "1300px",
-          height: "72px",
+          height: "64px",
           borderRadius: "999px",
           paddingLeft: "24px",
           paddingRight: "24px",

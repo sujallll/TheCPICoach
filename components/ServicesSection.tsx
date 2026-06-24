@@ -105,7 +105,7 @@ export default function ServicesSection() {
                     />
                     <span className="label-text text-[#0A0A0A]/35">{pillar.no}</span>
                   </div>
-                  <h3 className="font-black text-[#0A0A0A] tracking-tight" style={{ fontSize: 28 }}>
+                  <h3 className="font-black text-[#0A0A0A] tracking-tight" style={{ fontSize: "clamp(1.25rem, 4vw, 1.75rem)" }}>
                     {pillar.category}
                   </h3>
                 </div>
@@ -122,7 +122,7 @@ export default function ServicesSection() {
                 variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(220px, 100%), 1fr))",
                   gap: "20px",
                 }}
               >

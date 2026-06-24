@@ -20,13 +20,12 @@ export default function ProcessSection() {
 
       <div className="container-xl">
 
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.65 }}
-          className="text-center mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
             <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
@@ -37,19 +36,63 @@ export default function ProcessSection() {
             The CPi <span style={{ color: "#FF1A1A" }}>Method.</span>
           </h2>
           <p className="body-text mx-auto" style={{ maxWidth: 520 }}>
-            A six-stage transformation framework that turns strategy into
-            sustainable competitive advantage.
+            A six-stage transformation framework that turns strategy into sustainable competitive advantage.
           </p>
         </motion.div>
 
-        {/* Alternating timeline */}
-        <div className="relative" style={{ maxWidth: 900, margin: "0 auto" }}>
+        {/* ── Mobile: stacked cards with left accent bar ── */}
+        <div className="flex flex-col gap-3 lg:hidden">
+          {steps.map((step, i) => {
+            const Icon = step.icon;
+            return (
+              <motion.div
+                key={step.no}
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-30px" }}
+                transition={{ duration: 0.45, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+                style={{
+                  background: "#fff",
+                  borderRadius: 16,
+                  border: "1px solid rgba(10,10,10,0.07)",
+                  borderLeft: `3px solid ${step.color}`,
+                  padding: "18px 20px",
+                  display: "flex",
+                  gap: 14,
+                  alignItems: "flex-start",
+                }}
+              >
+                <div style={{
+                  width: 40, height: 40, borderRadius: 12, flexShrink: 0,
+                  background: `${step.color}10`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  color: step.color,
+                }}>
+                  <Icon size={18} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span style={{ fontSize: 10, fontWeight: 700, color: `${step.color}80`, letterSpacing: "0.1em" }}>
+                      {step.no}
+                    </span>
+                    <h3 className="font-black text-[#0A0A0A] tracking-tight" style={{ fontSize: 16 }}>
+                      {step.title}
+                    </h3>
+                  </div>
+                  <p style={{ fontSize: 13, lineHeight: 1.65, color: "rgba(10,10,10,0.45)" }}>
+                    {step.desc}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
-          {/* Center spine — desktop only */}
-          <div
-            className="hidden lg:block absolute top-0 bottom-0"
-            style={{ left: "50%", transform: "translateX(-50%)", width: 1, background: "rgba(10,10,10,0.07)" }}
-          />
+        {/* ── Desktop: alternating timeline ── */}
+        <div className="relative hidden lg:block" style={{ maxWidth: 900, margin: "0 auto" }}>
+
+          <div className="absolute top-0 bottom-0"
+            style={{ left: "50%", transform: "translateX(-50%)", width: 1, background: "rgba(10,10,10,0.07)" }} />
 
           <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
             {steps.map((step, i) => {
@@ -61,17 +104,13 @@ export default function ProcessSection() {
                   initial={{ opacity: 0, x: isLeft ? -32 : 32 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
                   className="flex items-center"
-                  style={{
-                    justifyContent: isLeft ? "flex-start" : "flex-end",
-                  }}
+                  style={{ justifyContent: isLeft ? "flex-start" : "flex-end" }}
                 >
-                  {/* Card */}
                   <div
-                    className="group"
+                    className="group timeline-card"
                     style={{
-                      width: "calc(50% - 40px)",
                       background: "#fff",
                       borderRadius: 20,
                       border: "1px solid rgba(10,10,10,0.07)",
@@ -93,52 +132,35 @@ export default function ProcessSection() {
                       el.style.transform = "translateY(0)";
                     }}
                   >
-                    {/* Number + icon */}
                     <div className="flex items-start justify-between mb-5">
-                      <span
-                        className="font-black"
-                        style={{ fontSize: 40, lineHeight: 1, color: `${step.color}20`, letterSpacing: "-0.04em" }}
-                      >
+                      <span className="font-black"
+                        style={{ fontSize: 40, lineHeight: 1, color: `${step.color}20`, letterSpacing: "-0.04em" }}>
                         {step.no}
                       </span>
-                      <div
-                        style={{
-                          width: 44, height: 44, borderRadius: 12,
-                          background: `${step.color}10`,
-                          display: "flex", alignItems: "center", justifyContent: "center",
-                          color: step.color,
-                          flexShrink: 0,
-                        }}
-                      >
+                      <div style={{
+                        width: 44, height: 44, borderRadius: 12,
+                        background: `${step.color}10`,
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        color: step.color, flexShrink: 0,
+                      }}>
                         <Icon size={20} />
                       </div>
                     </div>
-
-                    <h3
-                      className="text-[#0A0A0A] font-black tracking-tight mb-2"
-                      style={{ fontSize: 22 }}
-                    >
+                    <h3 className="text-[#0A0A0A] font-black tracking-tight mb-2" style={{ fontSize: 22 }}>
                       {step.title}
                     </h3>
                     <p style={{ fontSize: 14, lineHeight: 1.7, color: "rgba(10,10,10,0.45)" }}>
                       {step.desc}
                     </p>
-
-                    {/* Bottom accent bar */}
                     <div
                       className="absolute bottom-0 left-0 right-0 rounded-b-[20px] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
                       style={{ height: 2, background: step.color }}
                     />
-
-                    {/* Connector dot to spine — desktop */}
-                    <div
-                      className="hidden lg:block absolute top-1/2 -translate-y-1/2"
+                    <div className="absolute top-1/2 -translate-y-1/2"
                       style={{
                         [isLeft ? "right" : "left"]: "-44px",
-                        width: 12, height: 12,
-                        borderRadius: "50%",
-                        background: step.color,
-                        border: "3px solid #F7F7F7",
+                        width: 12, height: 12, borderRadius: "50%",
+                        background: step.color, border: "3px solid #F7F7F7",
                         boxShadow: `0 0 0 2px ${step.color}40`,
                       }}
                     />
@@ -148,6 +170,7 @@ export default function ProcessSection() {
             })}
           </div>
         </div>
+
       </div>
     </section>
   );

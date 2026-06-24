@@ -40,10 +40,10 @@ export default function AboutSection() {
               initial={{ opacity: 0, scale: 0.97 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
+              className="founder-img"
               style={{
                 width: "100%",
-                aspectRatio: "4/5",
                 borderRadius: 24,
                 background: "linear-gradient(145deg, #0A0A0A 0%, #1a1a1a 100%)",
                 position: "relative",

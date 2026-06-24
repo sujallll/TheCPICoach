@@ -81,7 +81,7 @@ export default function CybersecuritySection() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
-              style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}
+              style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))", gap: "10px" }}
             >
               {services.map((svc) => {
                 const Icon = svc.icon;

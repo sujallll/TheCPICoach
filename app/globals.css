@@ -5,8 +5,8 @@
 }
 
 /* ─── Reset ─── */
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; overscroll-behavior: none; }
 
 body {
   background: #fff;
@@ -15,6 +15,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  touch-action: pan-y;
 }
 
 /* ─── Scrollbar ─── */
@@ -51,39 +52,54 @@ body {
 
 /* ─── Typography ─── */
 .hero-heading {
-  font-size: clamp(2.5rem, 4.8vw, 4.5rem); /* 40px → 72px */
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
   font-weight: 900;
   line-height: 1.0;
   letter-spacing: -0.03em;
 }
+@media (min-width: 640px) {
+  .hero-heading { font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
+}
 .section-heading {
-  font-size: clamp(2rem, 3.2vw, 3rem); /* 32px → 48px */
+  font-size: clamp(1.75rem, 5.5vw, 3rem);
   font-weight: 900;
   line-height: 1.05;
   letter-spacing: -0.025em;
 }
+@media (min-width: 768px) {
+  .section-heading { font-size: clamp(2rem, 3.2vw, 3rem); }
+}
 .sub-heading {
-  font-size: 1.25rem; /* 20px */
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
 }
+@media (min-width: 768px) {
+  .sub-heading { font-size: 1.25rem; }
+}
 .body-text {
-  font-size: 1.0625rem; /* 17px */
+  font-size: 1rem;
   line-height: 1.75;
   color: rgba(10,10,10,0.55);
 }
+@media (min-width: 768px) {
+  .body-text { font-size: 1.0625rem; }
+}
 .card-title {
-  font-size: 0.9375rem; /* 15px */
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.4;
 }
+@media (min-width: 768px) {
+  .card-title { font-size: 0.9375rem; }
+}
 .card-body {
-  font-size: 0.8125rem; /* 13px */
+  font-size: 0.8125rem;
   line-height: 1.65;
   color: rgba(10,10,10,0.45);
 }
 .label-text {
-  font-size: 0.6875rem; /* 11px */
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -136,4 +152,35 @@ body {
 }
 .red-glow {
   box-shadow: 0 0 48px rgba(255,26,26,0.25), 0 0 96px rgba(255,26,26,0.1);
+}
+
+/* ─── Timeline responsive (ProcessSection) ─── */
+.timeline-card {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .timeline-card { width: calc(50% - 40px); }
+}
+
+/* ─── Founder image aspect ratio ─── */
+.founder-img { aspect-ratio: 3/2; }
+@media (min-width: 1024px) { .founder-img { aspect-ratio: 4/5; } }
+
+/* ─── Hero section ─── */
+.hero-section {
+  min-height: auto;
+  padding-top: 96px;
+  padding-bottom: 60px;
+}
+@media (min-width: 768px) {
+  .hero-section { padding-top: 110px; padding-bottom: 80px; }
+}
+@media (min-width: 1024px) {
+  .hero-section { min-height: 90vh; padding-top: 0; padding-bottom: 0; }
+}
+
+/* ─── Mobile button ─── */
+@media (max-width: 480px) {
+  .hero-cta-group { flex-direction: column; }
+  .hero-cta-group a { width: 100%; justify-content: center; text-align: center; }
 }

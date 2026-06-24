@@ -110,7 +110,7 @@ function MarqueeRow({ items, direction, speed = 38 }: { items: Client[]; directi
 /* ------------------------------------------------------------------ */
 export default function ClientsSection() {
   return (
-    <section className="py-20 bg-white border-y border-[#0A0A0A]/5 overflow-hidden">
+    <section className="section-py bg-white border-y border-[#0A0A0A]/5 overflow-hidden">
 
       {/* Label */}
       <motion.p
