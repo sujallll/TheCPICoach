@@ -1,177 +1,146 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home",      href: "#home" },
-  { label: "About",     href: "#about" },
-  { label: "Services",  href: "#services" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "Insights",  href: "#insights" },
+  { label: "Home",     href: "/"         },
+  { label: "Services", href: "/services" },
+  { label: "About",    href: "/about"    },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact",  href: "/contact"  },
 ];
 
 export default function Navbar() {
+  const pathname  = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [active,   setActive]   = useState("home");
   const [open,     setOpen]     = useState(false);
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-      const ids = ["home","about","services","expertise","insights","contact"];
-      let cur = "home";
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && window.scrollY >= el.offsetTop - 160) cur = id;
-      }
-      setActive(cur);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const goto = (href: string) => {
-    setOpen(false);
-    document.getElementById(href.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
-  };
+  useEffect(() => { setOpen(false); }, [pathname]);
 
   return (
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0,   opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
       className="fixed top-0 left-0 right-0 z-50 flex justify-center"
-      style={{ paddingTop: "14px", paddingLeft: "14px", paddingRight: "14px" }}
+      style={{ paddingTop: 14, paddingLeft: 14, paddingRight: 14 }}
     >
-      {/*
-        Spec:
-          width 85%  |  max-width 1300px  |  height 72px
-          border-radius 999px  |  logo left  |  nav center  |  cta right
-          40px gap between nav items
-      */}
       <div
         className="relative flex items-center justify-between transition-all duration-500"
         style={{
           width: "92%",
-          maxWidth: "1300px",
-          height: "64px",
-          borderRadius: "999px",
-          paddingLeft: "24px",
-          paddingRight: "24px",
-          background: scrolled ? "rgba(13,13,13,0.98)" : "rgba(13,13,13,0.94)",
+          maxWidth: 1300,
+          height: 64,
+          borderRadius: 999,
+          paddingLeft: 20,
+          paddingRight: 20,
+          background: scrolled ? "rgba(10,10,10,0.98)" : "rgba(10,10,10,0.92)",
           border: "1px solid rgba(255,255,255,0.07)",
-          backdropFilter: "blur(16px)",
-          boxShadow: scrolled ? "0 8px 40px rgba(0,0,0,0.35)" : "none",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          boxShadow: scrolled ? "0 8px 40px rgba(0,0,0,0.4)" : "none",
         }}
       >
-        {/* ── Logo ── */}
-        <a
-          href="#home"
-          onClick={(e) => { e.preventDefault(); goto("#home"); }}
-          className="flex items-center gap-3 flex-shrink-0 group"
-        >
-          <div
-            className="flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform duration-200"
+        {/* Logo */}
+        <Link href="/" className="flex items-center flex-shrink-0 group" style={{ textDecoration: "none" }}>
+          <img
+            src="/cpi_coach_logo.png"
+            alt="The CPi Coach"
             style={{
-              width: 36, height: 36,
-              borderRadius: "10px",
-              background: "#FF1A1A",
-              boxShadow: "0 4px 12px rgba(255,26,26,0.4)",
-              position: "relative",
+              height: 38,
+              width: "auto",
+              objectFit: "contain",
+              display: "block",
+              transition: "opacity 0.2s",
             }}
-          >
-            <span className="text-white font-black text-sm leading-none">C</span>
-            <span
-              style={{
-                position: "absolute", inset: 4,
-                border: "1px solid rgba(255,255,255,0.35)",
-                borderRadius: 6,
-                pointerEvents: "none",
-              }}
-            />
-          </div>
-          <div className="hidden sm:block">
-            <div className="text-white font-bold text-[14px] leading-none mb-0.5">The CPi Coach</div>
-            <div className="text-white/35 font-medium" style={{ fontSize: 10, letterSpacing: "0.1em" }}>
-              CONTINUOUS IMPROVEMENT
-            </div>
-          </div>
-        </a>
+            className="group-hover:opacity-80"
+          />
+        </Link>
 
-        {/* ── Nav — absolutely centered ── */}
+        {/* Desktop nav — absolutely centered */}
         <nav
-          className="hidden md:flex items-center absolute left-1/2 -translate-x-1/2"
-          style={{ gap: "4px" }}
+          className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2"
+          style={{ gap: 2 }}
         >
           {navItems.map((item) => {
-            const isActive = active === item.href.replace("#", "");
+            const active = isActive(item.href);
             return (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
-                onClick={(e) => { e.preventDefault(); goto(item.href); }}
                 style={{
-                  padding: "8px 20px",
-                  borderRadius: "999px",
-                  fontSize: "14px",
+                  padding: "7px 16px",
+                  borderRadius: 999,
+                  fontSize: 13,
                   fontWeight: 500,
-                  color: isActive ? "#fff" : "rgba(255,255,255,0.5)",
-                  border: isActive
-                    ? "1.5px solid rgba(255,255,255,0.32)"
-                    : "1.5px solid transparent",
-                  background: isActive ? "rgba(255,255,255,0.06)" : "transparent",
+                  color: active ? "#fff" : "rgba(255,255,255,0.48)",
+                  border: active ? "1.5px solid rgba(255,255,255,0.28)" : "1.5px solid transparent",
+                  background: active ? "rgba(255,255,255,0.06)" : "transparent",
                   transition: "all 0.18s ease",
                   whiteSpace: "nowrap",
                   textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
-                  if (!isActive) (e.currentTarget as HTMLElement).style.color = "#fff";
+                  if (!active) (e.currentTarget as HTMLElement).style.color = "#fff";
                 }}
                 onMouseLeave={(e) => {
-                  if (!isActive) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.5)";
+                  if (!active) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.48)";
                 }}
               >
                 {item.label}
-              </a>
+              </Link>
             );
           })}
         </nav>
 
-        {/* ── CTA + Mobile toggle ── */}
-        <div className="flex items-center gap-3 flex-shrink-0">
-          <a
-            href="#contact"
-            onClick={(e) => { e.preventDefault(); goto("#contact"); }}
+        {/* CTA + Mobile toggle */}
+        <div className="flex items-center gap-2 flex-shrink-0">
+          <Link
+            href="/contact"
             className="hidden md:inline-flex items-center font-bold whitespace-nowrap"
             style={{
-              padding: "10px 24px",
-              borderRadius: "999px",
-              fontSize: "13.5px",
+              padding: "9px 20px",
+              borderRadius: 999,
+              fontSize: 13,
               background: "#FF1A1A",
               color: "#fff",
-              boxShadow: "0 4px 16px rgba(255,26,26,0.35)",
-              transition: "all 0.18s ease",
               textDecoration: "none",
+              boxShadow: "0 4px 16px rgba(255,26,26,0.35)",
+              transition: "background 0.18s ease",
             }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#e01515"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#FF1A1A"; }}
           >
             Book Consultation
-          </a>
+          </Link>
 
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden text-white p-2 rounded-full hover:bg-white/10 transition-colors"
-            aria-label="Menu"
+            className="lg:hidden text-white p-2 rounded-full"
+            style={{ transition: "background 0.15s" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.08)"; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+            aria-label={open ? "Close menu" : "Open menu"}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
 
-      {/* ── Mobile menu ── */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -179,32 +148,66 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0,  scale: 1 }}
             exit={{   opacity: 0, y: -8,  scale: 0.97 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-5 right-5 bg-[#0d0d0d]/98 backdrop-blur-xl border border-white/8 rounded-2xl p-3 shadow-2xl"
-            style={{ top: "88px" }}
+            className="absolute left-4 right-4 shadow-2xl"
+            style={{
+              top: 86,
+              background: "rgba(10,10,10,0.98)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 20,
+              padding: 12,
+            }}
           >
-            {[...navItems, { label: "Contact", href: "#contact" }].map((item, i) => (
-              <motion.a
-                key={item.label}
-                initial={{ opacity: 0, x: -6 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.035 }}
-                href={item.href}
-                onClick={(e) => { e.preventDefault(); goto(item.href); }}
-                className="flex items-center py-3 px-4 text-white/60 hover:text-white hover:bg-white/6 rounded-xl transition-all text-sm font-medium"
-                style={{ textDecoration: "none" }}
-              >
-                {item.label}
-              </motion.a>
-            ))}
-            <div className="h-px bg-white/8 my-2" />
-            <a
-              href="#contact"
-              onClick={(e) => { e.preventDefault(); goto("#contact"); }}
-              className="flex items-center justify-center py-3 rounded-xl text-sm font-bold text-white"
-              style={{ background: "#FF1A1A", textDecoration: "none" }}
+            {navItems.map((item, i) => {
+              const active = isActive(item.href);
+              return (
+                <motion.div
+                  key={item.label}
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.04 }}
+                >
+                  <Link
+                    href={item.href}
+                    style={{
+                      display: "flex", alignItems: "center",
+                      padding: "12px 16px",
+                      borderRadius: 12,
+                      fontSize: 14, fontWeight: active ? 700 : 500,
+                      color: active ? "#fff" : "rgba(255,255,255,0.55)",
+                      background: active ? "rgba(255,255,255,0.06)" : "transparent",
+                      textDecoration: "none",
+                      transition: "all 0.15s",
+                    }}
+                  >
+                    {item.label}
+                    {active && (
+                      <span style={{
+                        marginLeft: "auto",
+                        width: 6, height: 6, borderRadius: "50%",
+                        background: "#FF1A1A",
+                      }} />
+                    )}
+                  </Link>
+                </motion.div>
+              );
+            })}
+            <div style={{ height: 1, background: "rgba(255,255,255,0.07)", margin: "8px 0" }} />
+            <Link
+              href="/contact"
+              style={{
+                display: "flex", alignItems: "center", justifyContent: "center",
+                padding: "12px 16px",
+                borderRadius: 12,
+                fontSize: 14, fontWeight: 700,
+                color: "#fff",
+                background: "#FF1A1A",
+                textDecoration: "none",
+              }}
             >
               Book Consultation
-            </a>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

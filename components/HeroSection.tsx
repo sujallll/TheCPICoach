@@ -238,7 +238,7 @@ export default function HeroSection() {
               className="hero-cta-group flex flex-wrap gap-3 mb-10"
             >
               <a
-                href="#contact"
+                href="/contact"
                 className="group inline-flex items-center justify-center gap-2 font-semibold"
                 style={{
                   padding: "13px 26px", borderRadius: "999px",
@@ -253,7 +253,7 @@ export default function HeroSection() {
                 <ArrowRight size={16} />
               </a>
               <a
-                href="#services"
+                href="/services"
                 className="inline-flex items-center justify-center font-semibold"
                 style={{
                   padding: "13px 26px", borderRadius: "999px",
