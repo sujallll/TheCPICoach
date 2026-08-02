@@ -14,29 +14,19 @@ type Client = {
 };
 
 const row1: Client[] = [
-  { name: "Tata Group",       abbr: "TG", shape: "rounded" },
-  { name: "Infosys",          abbr: "IN", shape: "circle",  nameStyle: "italic" },
-  { name: "Wipro",            abbr: "WI", shape: "hex" },
-  { name: "HDFC Bank",        abbr: "HD", shape: "sharp" },
-  { name: "Mahindra",         abbr: "M",  shape: "circle" },
-  { name: "L & T",            abbr: "LT", shape: "rounded",nameStyle: "tracking-widest" },
-  { name: "Godrej Group",     abbr: "GG", shape: "sharp" },
-  { name: "Bajaj Auto",       abbr: "BA", shape: "hex",    nameStyle: "tracking-wide" },
-  { name: "Asian Paints",     abbr: "AP", shape: "circle" },
-  { name: "HCL Technologies", abbr: "HC", shape: "rounded" },
+  { name: "Haldia Petrochemicals",      abbr: "HP", shape: "rounded" },
+  { name: "GRP Ltd.",                   abbr: "GR", shape: "sharp"   },
+  { name: "KFintech",                   abbr: "KF", shape: "circle"  },
+  { name: "Nippon India Life Insurance",abbr: "NL", shape: "hex"     },
+  { name: "Bharti AirTel",             abbr: "BA", shape: "rounded" },
 ];
 
 const row2: Client[] = [
-  { name: "Tech Mahindra",    abbr: "TM", shape: "sharp" },
-  { name: "ITC Limited",      abbr: "IT", shape: "circle",  nameStyle: "tracking-widest" },
-  { name: "Sun Pharma",       abbr: "SP", shape: "rounded" },
-  { name: "Reliance",         abbr: "RI", shape: "hex",    nameStyle: "italic" },
-  { name: "Biocon",           abbr: "BC", shape: "circle" },
-  { name: "Cipla",            abbr: "CI", shape: "sharp",  nameStyle: "tracking-wide" },
-  { name: "Dr. Reddy's",      abbr: "DR", shape: "rounded" },
-  { name: "Kotak Mahindra",   abbr: "KM", shape: "hex" },
-  { name: "JSW Group",        abbr: "JW", shape: "sharp" },
-  { name: "Adani Group",      abbr: "AG", shape: "circle", nameStyle: "tracking-widest" },
+  { name: "NeGD, Govt. of India",       abbr: "NG", shape: "sharp"   },
+  { name: "Nippon India Mutual Fund",   abbr: "NM", shape: "circle"  },
+  { name: "RPG Industries",             abbr: "RP", shape: "hex"     },
+  { name: "Nuclear Power Corp. India",  abbr: "NP", shape: "rounded" },
+  { name: "Ernst & Young",              abbr: "EY", shape: "sharp"   },
 ];
 
 /* Small brand mark */
@@ -120,7 +110,7 @@ export default function ClientsSection() {
         transition={{ duration: 0.6 }}
         className="text-center text-[10px] font-black tracking-[0.3em] uppercase text-[#0A0A0A]/28 mb-10"
       >
-        Trusted by Leading Organizations Worldwide
+        Clients &amp; Organizations Worked With
       </motion.p>
 
       {/* Row 1 — LTR */}
