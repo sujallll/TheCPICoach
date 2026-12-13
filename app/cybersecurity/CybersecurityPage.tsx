@@ -5,43 +5,47 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import {
   Shield, Lock, FileSearch, AlertTriangle, CheckCircle,
-  Network, Eye, Server, Users, Globe, ArrowRight, ChevronDown,
+  Network, Eye, Server, Users, Globe, ArrowRight, ChevronDown, UserCheck,
 } from "lucide-react";
 import CTABanner from "@/components/ui/CTABanner";
 
 const services = [
-  { icon: Shield,        label: "ISO 27001 Advisory",        desc: "End-to-end implementation, gap assessment and certification support for ISO 27001 — the global standard for information security management." },
-  { icon: FileSearch,    label: "SOC 2 Readiness",           desc: "Structured readiness program covering trust service criteria, control design and evidence preparation for Type I and II attestation." },
-  { icon: AlertTriangle, label: "Risk Assessments",          desc: "Identify, evaluate and prioritise information security risks with quantitative and qualitative assessment frameworks." },
-  { icon: CheckCircle,   label: "Compliance Programs",       desc: "Design and implement regulatory compliance programs aligned to GDPR, PCI DSS, HIPAA and other frameworks relevant to your sector." },
-  { icon: Lock,          label: "Internal Audits",           desc: "Independent information security audits that evaluate control effectiveness and provide actionable remediation roadmaps." },
-  { icon: Eye,           label: "Security Governance",       desc: "Policies, procedures, oversight frameworks and security committee structures that embed governance across the organisation." },
-  { icon: Network,       label: "Maturity Assessments",      desc: "Cybersecurity maturity benchmarking against NIST, CIS and ISO frameworks with structured improvement roadmaps." },
-  { icon: Server,        label: "Third Party Risk",          desc: "Vendor and supplier security risk programs including due diligence questionnaires, assessments and continuous monitoring." },
-  { icon: Users,         label: "Board Cybersecurity",       desc: "Board-level cybersecurity advisory and training — helping directors understand, oversee and govern cyber risk effectively." },
-  { icon: Globe,         label: "GRC Programs",              desc: "Integrated governance, risk and compliance frameworks that align security with business objectives and regulatory requirements." },
+  { icon: Shield,        label: "ISO 27001 ISMS Advisory",   desc: "End-to-end implementation, gap assessment, control mapping and certification advisory for ISO 27001." },
+  { icon: UserCheck,     label: "Phishing & Human Risk Workshops", desc: "Interactive phishing simulations, employee defense drills and executive spear-phishing risk briefings." },
+  { icon: FileSearch,    label: "SOC 2 Readiness",           desc: "Structured readiness program covering trust service criteria, control design and evidence preparation for Type I & II attestation." },
+  { icon: AlertTriangle, label: "Enterprise Risk Assessments", desc: "Identify, evaluate and prioritise cybersecurity and information risks with quantitative risk matrices." },
+  { icon: CheckCircle,   label: "DPDP & Regulatory Compliance", desc: "Compliance programmes aligned to India's DPDP Act 2023, GDPR, HIPAA, PCI DSS and regulatory mandates." },
+  { icon: Lock,          label: "Independent Security Audits", desc: "Thorough, objective information security audits evaluating control effectiveness with actionable remediation." },
+  { icon: Eye,           label: "Security Governance & Policies", desc: "Board-level cyber risk governance, InfoSec charters, policies, procedures and security committee oversight." },
+  { icon: Network,       label: "Cyber Maturity Benchmarking", desc: "Maturity assessments against NIST, CIS Controls and ISO frameworks with phased improvement roadmaps." },
+  { icon: Server,        label: "Third-Party Vendor Risk",    desc: "Supplier cybersecurity risk assessments, due diligence questionnaires and vendor assurance programs." },
+  { icon: Users,         label: "Board-Level Cyber Advisory", desc: "Translating technical cyber risk into board-level business language for non-executive directors and committees." },
 ];
 
 const faqs = [
   {
     q: "What makes The CPi Coach's cybersecurity approach different?",
-    a: "We combine 30 years of business excellence expertise with deep cybersecurity knowledge. This means we don't just implement controls — we embed security into the culture, governance and operational DNA of your organisation.",
+    a: "We combine 30 years of business excellence and board governance expertise with deep cybersecurity knowledge. This means we don't just implement technical controls — we embed security into the operational culture, executive accountability and governance DNA of your organisation.",
   },
   {
     q: "Do you help with ISO 27001 certification from scratch?",
-    a: "Yes. We guide organisations through the complete ISO 27001 journey — from initial gap assessment and scoping through ISMS design, control implementation, internal audit and external certification audit support.",
+    a: "Yes. We guide organisations through the complete ISO 27001 journey — from initial gap assessment and scoping through ISMS design, mandatory policy documentation, control implementation, internal audit and external certification audit preparation.",
   },
   {
-    q: "Can you help our board understand cyber risk?",
-    a: "Absolutely. We offer board-level cybersecurity advisory and tailored workshops that translate technical risk into business language, enabling directors to govern cyber risk with confidence.",
+    q: "Can you deliver Phishing Awareness Workshops for our staff and leadership?",
+    a: "Yes. We provide bespoke security awareness programs ranging from employee phishing simulation drills to high-impact 'Executive Spear-Phishing & Social Engineering Briefings' designed specifically for board members and CXOs.",
   },
   {
-    q: "What sectors have you worked in?",
-    a: "Our clients span financial services, healthcare, manufacturing, technology, pharmaceuticals, and professional services across India and internationally.",
+    q: "Can you help our board oversee cyber risk and regulatory obligations?",
+    a: "Absolutely. We offer board advisory and tailored executive workshops that translate technical vulnerabilities into business impact, enabling directors to govern cyber risk and meet fiduciary and regulatory expectations with confidence.",
   },
   {
-    q: "Do you offer ongoing advisory or one-time engagements?",
-    a: "Both. We offer project-based engagements (e.g. ISO 27001 implementation), retained advisory arrangements, and board advisory roles depending on your needs.",
+    q: "What sectors have you advised?",
+    a: "Our clients span financial services, healthcare, pharmaceuticals, manufacturing, technology, logistics and professional services across India and internationally.",
+  },
+  {
+    q: "Do you offer ongoing advisory or project-based engagements?",
+    a: "Both. We offer milestone-based projects (e.g. ISO 27001 implementation, DPDP compliance, SOC 2 readiness) as well as retained ongoing board advisory and Virtual CISO governance roles.",
   },
 ];
 
@@ -64,27 +68,37 @@ export default function CybersecurityPage() {
             initial={{ opacity: 0, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-            style={{ maxWidth: 720 }}
+            style={{ maxWidth: 760 }}
           >
             <div className="flex items-center gap-3 mb-6">
               <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">Cybersecurity & GRC</span>
+              <span className="label-text text-[#FF1A1A]">Core Specialisation · Main Practice</span>
             </div>
-            <h1 className="page-heading text-white mb-5">
+            <h1
+              className="page-heading text-white mb-5"
+              style={{ fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+            >
               Cybersecurity is
               <br />
               <span style={{ color: "#FF1A1A" }}>Business Resilience.</span>
             </h1>
-            <p style={{ fontSize: 19, lineHeight: 1.7, color: "rgba(255,255,255,0.42)", maxWidth: 580, marginBottom: 40 }}>
-              In today&apos;s threat landscape, security is not an IT problem — it is a board-level
+            <p style={{
+              fontSize: 20,
+              lineHeight: 1.75,
+              color: "rgba(255,255,255,0.6)",
+              maxWidth: 620,
+              marginBottom: 40,
+              fontFamily: "var(--font-serif), 'Times New Roman', serif",
+            }}>
+              In today&apos;s threat environment, security is not an IT problem — it is a board-level
               business imperative. We help organisations build resilient security postures
-              that protect operations, enable trust and drive competitive advantage.
+              that protect enterprise value, satisfy regulators and earn customer trust.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-4">
               <Link href="/contact"
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
-                  padding: "13px 26px", borderRadius: 999,
+                  padding: "13px 28px", borderRadius: 999,
                   background: "#FF1A1A", color: "#fff", fontSize: 15, fontWeight: 600,
                   textDecoration: "none", boxShadow: "0 8px 32px rgba(255,26,26,0.4)",
                   transition: "background 0.2s",
@@ -92,7 +106,27 @@ export default function CybersecurityPage() {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#e01515"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#FF1A1A"; }}
               >
-                Get a Security Assessment <ArrowRight size={16} />
+                Schedule a Security Assessment <ArrowRight size={16} />
+              </Link>
+              <Link href="/services"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 8,
+                  padding: "13px 26px", borderRadius: 999,
+                  border: "1px solid rgba(255,255,255,0.2)", color: "#fff", fontSize: 15, fontWeight: 600,
+                  textDecoration: "none", transition: "all 0.2s",
+                }}
+                onMouseEnter={(e) => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.borderColor = "rgba(255,255,255,0.45)";
+                  el.style.background = "rgba(255,255,255,0.06)";
+                }}
+                onMouseLeave={(e) => {
+                  const el = e.currentTarget as HTMLElement;
+                  el.style.borderColor = "rgba(255,255,255,0.2)";
+                  el.style.background = "transparent";
+                }}
+              >
+                View All Practice Areas
               </Link>
             </div>
           </motion.div>
@@ -107,14 +141,17 @@ export default function CybersecurityPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
-            className="mb-12"
+            className="mb-14"
           >
             <div className="flex items-center gap-3 mb-4">
               <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">Our Services</span>
+              <span className="label-text text-[#FF1A1A]">Capabilities</span>
             </div>
-            <h2 className="section-heading text-white">
-              What We <span style={{ color: "#FF1A1A" }}>Deliver.</span>
+            <h2
+              className="section-heading text-white"
+              style={{ fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+            >
+              Cybersecurity &amp; GRC <span style={{ color: "#FF1A1A" }}>Offerings.</span>
             </h2>
           </motion.div>
 
@@ -122,8 +159,8 @@ export default function CybersecurityPage() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
-            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(280px,100%), 1fr))", gap: 16 }}
+            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.06 } } }}
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(290px,100%), 1fr))", gap: 18 }}
           >
             {services.map((svc) => {
               const Icon = svc.icon;
@@ -135,32 +172,45 @@ export default function CybersecurityPage() {
                     visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22,1,0.36,1] as [number,number,number,number] } },
                   }}
                   style={{
-                    padding: "24px", borderRadius: 20,
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    padding: "26px", borderRadius: 20,
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(255,255,255,0.02)",
                     transition: "all 0.2s",
                     cursor: "default",
                   }}
                   onMouseEnter={(e) => {
                     const el = e.currentTarget;
-                    el.style.borderColor = "rgba(255,26,26,0.3)";
-                    el.style.background = "rgba(255,26,26,0.04)";
+                    el.style.borderColor = "rgba(255,26,26,0.35)";
+                    el.style.background = "rgba(255,26,26,0.05)";
                   }}
                   onMouseLeave={(e) => {
                     const el = e.currentTarget;
-                    el.style.borderColor = "rgba(255,255,255,0.07)";
-                    el.style.background = "transparent";
+                    el.style.borderColor = "rgba(255,255,255,0.08)";
+                    el.style.background = "rgba(255,255,255,0.02)";
                   }}
                 >
                   <div style={{
                     width: 44, height: 44, borderRadius: 12, marginBottom: 16,
-                    background: "rgba(255,26,26,0.1)",
+                    background: "rgba(255,26,26,0.12)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     color: "#FF1A1A",
                   }}>
                     <Icon size={20} />
                   </div>
-                  <div className="font-bold text-white mb-2" style={{ fontSize: 15 }}>{svc.label}</div>
-                  <div style={{ fontSize: 13, lineHeight: 1.65, color: "rgba(255,255,255,0.35)" }}>{svc.desc}</div>
+                  <div
+                    className="font-bold text-white mb-2"
+                    style={{ fontSize: 16, fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+                  >
+                    {svc.label}
+                  </div>
+                  <div style={{
+                    fontSize: 14,
+                    lineHeight: 1.65,
+                    color: "rgba(255,255,255,0.48)",
+                    fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                  }}>
+                    {svc.desc}
+                  </div>
                 </motion.div>
               );
             })}
@@ -168,7 +218,7 @@ export default function CybersecurityPage() {
         </div>
       </section>
 
-      {/* Why it matters */}
+      {/* Why Security Matters */}
       <section className="section-py bg-white">
         <div className="container-xl">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -180,39 +230,46 @@ export default function CybersecurityPage() {
             >
               <div className="flex items-center gap-3 mb-5">
                 <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-                <span className="label-text text-[#FF1A1A]">Why It Matters</span>
+                <span className="label-text text-[#FF1A1A]">Strategic Advantage</span>
               </div>
-              <h2 className="section-heading text-[#0A0A0A] mb-6">
-                Security That <span style={{ color: "#FF1A1A" }}>Enables Growth.</span>
+              <h2
+                className="section-heading text-[#0A0A0A] mb-6"
+                style={{ fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+              >
+                Security That <span style={{ color: "#FF1A1A" }}>Enables Enterprise Growth.</span>
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 36 }}>
                 <p className="body-text">
-                  Organisations with mature security postures outperform their peers — they win more
-                  contracts, retain customer trust, satisfy regulators and avoid the catastrophic costs
-                  of breaches that destroy value and reputation.
+                  Organisations with mature cybersecurity and GRC postures outperform their competitors — they win larger
+                  enterprise contracts, retain stakeholder trust, satisfy stringent regulatory audits and prevent the catastrophic
+                  costs of reputational breaches.
                 </p>
                 <p className="body-text">
-                  Our approach treats cybersecurity as a business discipline, not a technical function.
-                  We embed security into governance, culture and operational processes — not just tools
-                  and technology.
+                  Our practice treats cybersecurity as a governance and business discipline, not just an isolated IT checklist.
+                  We embed accountability into executive leadership, operating procedures and workforce behavior.
                 </p>
               </div>
-              {["ISO 27001 certified clients experience 40% fewer security incidents",
-                "Board-level oversight reduces breach response time by 3×",
-                "GRC maturity is now a key criterion in enterprise procurement"].map((point) => (
+              {[
+                "ISO 27001 advisory delivered by experienced lead auditors and board advisors",
+                "Phishing awareness and human risk drills designed to reduce social engineering risk",
+                "Full alignment with India DPDP 2023, SOC 2, and international regulatory standards",
+                "Direct board and audit committee reporting frameworks for cyber resilience",
+              ].map((point) => (
                 <div key={point} className="flex items-start gap-3 mb-3">
-                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF1A1A", flexShrink: 0, marginTop: 8 }} />
-                  <span style={{ fontSize: 15, color: "rgba(10,10,10,0.65)", lineHeight: 1.6 }}>{point}</span>
+                  <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#FF1A1A", flexShrink: 0, marginTop: 10 }} />
+                  <span style={{ fontSize: 16, color: "rgba(10,10,10,0.7)", lineHeight: 1.6, fontFamily: "var(--font-serif), 'Times New Roman', serif" }}>
+                    {point}
+                  </span>
                 </div>
               ))}
             </motion.div>
 
             <div className="grid grid-cols-2 gap-4">
               {[
-                { metric: "ISO 27001", sub: "Advisory & Certification" },
-                { metric: "SOC 2",     sub: "Type I & II Readiness" },
-                { metric: "GRC",       sub: "Integrated Frameworks" },
-                { metric: "Board",     sub: "Cybersecurity Advisory" },
+                { metric: "ISO 27001", sub: "Advisory, Gap Assessment & Audit" },
+                { metric: "DPDP 2023", sub: "Data Protection & Privacy Programs" },
+                { metric: "SOC 2",     sub: "Type I & II Trust Criteria Readiness" },
+                { metric: "Human Risk",sub: "Phishing Simulations & Workshops" },
               ].map((card, i) => (
                 <motion.div
                   key={card.metric}
@@ -222,14 +279,17 @@ export default function CybersecurityPage() {
                   transition={{ delay: i * 0.1 }}
                   style={{
                     padding: "28px 24px", borderRadius: 20,
-                    border: "1px solid rgba(10,10,10,0.07)",
+                    border: "1px solid rgba(10,10,10,0.08)",
                     background: i % 2 === 0 ? "#F7F7F7" : "#fff",
                   }}
                 >
-                  <div className="font-black text-[#0A0A0A]" style={{ fontSize: 26, letterSpacing: "-0.02em", marginBottom: 6 }}>
+                  <div
+                    className="font-bold text-[#0A0A0A]"
+                    style={{ fontSize: 24, letterSpacing: "-0.02em", marginBottom: 6, fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+                  >
                     {card.metric}
                   </div>
-                  <div style={{ fontSize: 13, color: "rgba(10,10,10,0.4)", fontWeight: 500 }}>{card.sub}</div>
+                  <div style={{ fontSize: 13, color: "rgba(10,10,10,0.5)", fontWeight: 500 }}>{card.sub}</div>
                 </motion.div>
               ))}
             </div>
@@ -237,57 +297,8 @@ export default function CybersecurityPage() {
         </div>
       </section>
 
-      {/* Testimonials placeholder */}
-      <section className="section-py" style={{ background: "#F7F7F7" }}>
-        <div className="container-xl">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.65 }}
-            className="text-center mb-12"
-          >
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">Client Outcomes</span>
-              <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-            </div>
-            <h2 className="section-heading text-[#0A0A0A]">
-              Real Results. <span style={{ color: "#FF1A1A" }}>Real Impact.</span>
-            </h2>
-          </motion.div>
-
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(300px,100%), 1fr))", gap: 20 }}>
-            {[
-              { quote: "Arun transformed how our board thinks about cybersecurity. We now have a governance framework that gives us confidence and clarity.", author: "CISO, Financial Services Firm" },
-              { quote: "The ISO 27001 journey with The CPi Coach was thorough, practical and led to first-attempt certification. Exceptional expertise.", author: "VP Technology, Pharmaceutical Company" },
-              { quote: "Our GRC maturity moved from ad hoc to defined within 12 months. The structured approach made all the difference.", author: "CRO, Technology Company" },
-            ].map((t, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                style={{
-                  padding: "28px 28px", borderRadius: 20, background: "#fff",
-                  border: "1px solid rgba(10,10,10,0.07)",
-                  borderLeft: "3px solid #FF1A1A",
-                }}
-              >
-                <div style={{ fontSize: 32, color: "rgba(255,26,26,0.12)", fontWeight: 900, lineHeight: 1, marginBottom: 8 }}>&ldquo;</div>
-                <p style={{ fontSize: 15, lineHeight: 1.7, color: "rgba(10,10,10,0.65)", marginBottom: 20, fontStyle: "italic" }}>{t.quote}</p>
-                <div style={{ fontSize: 12, fontWeight: 600, color: "rgba(10,10,10,0.35)", textTransform: "uppercase", letterSpacing: "0.08em" }}>
-                  — {t.author}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
-      <section className="section-py bg-white">
+      <section className="section-py" style={{ background: "#F7F7F7" }}>
         <div className="container-xl">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -298,14 +309,17 @@ export default function CybersecurityPage() {
           >
             <div className="flex items-center gap-3 mb-4">
               <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">FAQ</span>
+              <span className="label-text text-[#FF1A1A]">Frequently Asked Questions</span>
             </div>
-            <h2 className="section-heading text-[#0A0A0A]">
+            <h2
+              className="section-heading text-[#0A0A0A]"
+              style={{ fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+            >
               Common <span style={{ color: "#FF1A1A" }}>Questions.</span>
             </h2>
           </motion.div>
 
-          <div style={{ maxWidth: 760, display: "flex", flexDirection: "column", gap: 4 }}>
+          <div style={{ maxWidth: 780, display: "flex", flexDirection: "column", gap: 8 }}>
             {faqs.map((faq, i) => (
               <motion.div
                 key={i}
@@ -314,7 +328,7 @@ export default function CybersecurityPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
                 style={{
-                  borderRadius: 16, border: "1px solid rgba(10,10,10,0.07)", overflow: "hidden",
+                  borderRadius: 16, border: "1px solid rgba(10,10,10,0.08)", background: "#fff", overflow: "hidden",
                 }}
               >
                 <button
@@ -322,13 +336,18 @@ export default function CybersecurityPage() {
                   className="w-full flex items-center justify-between gap-4 text-left"
                   style={{ padding: "20px 24px", background: "transparent", border: "none", cursor: "pointer" }}
                 >
-                  <span style={{ fontSize: 16, fontWeight: 700, color: "#0A0A0A", lineHeight: 1.4 }}>{faq.q}</span>
+                  <span style={{
+                    fontSize: 16, fontWeight: 700, color: "#0A0A0A", lineHeight: 1.4,
+                    fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                  }}>
+                    {faq.q}
+                  </span>
                   <motion.div
                     animate={{ rotate: openFaq === i ? 180 : 0 }}
                     transition={{ duration: 0.22 }}
                     style={{ flexShrink: 0 }}
                   >
-                    <ChevronDown size={18} color={openFaq === i ? "#FF1A1A" : "rgba(10,10,10,0.35)"} />
+                    <ChevronDown size={18} color={openFaq === i ? "#FF1A1A" : "rgba(10,10,10,0.4)"} />
                   </motion.div>
                 </button>
                 <AnimatePresence>
@@ -341,7 +360,12 @@ export default function CybersecurityPage() {
                       style={{ overflow: "hidden" }}
                     >
                       <div style={{ padding: "0 24px 20px", borderTop: "1px solid rgba(10,10,10,0.05)" }}>
-                        <p style={{ fontSize: 15, lineHeight: 1.75, color: "rgba(10,10,10,0.55)", paddingTop: 16 }}>{faq.a}</p>
+                        <p style={{
+                          fontSize: 15, lineHeight: 1.75, color: "rgba(10,10,10,0.6)", paddingTop: 16,
+                          fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                        }}>
+                          {faq.a}
+                        </p>
                       </div>
                     </motion.div>
                   )}
@@ -353,11 +377,11 @@ export default function CybersecurityPage() {
       </section>
 
       <CTABanner
-        heading="Start Your Security Transformation"
-        sub="Whether you need ISO 27001 certification, SOC 2 readiness, board advisory or a complete GRC programme — let's build it together."
-        primaryLabel="Book a Security Assessment"
+        heading="Start Your Security &amp; GRC Transformation"
+        sub="Whether you require ISO 27001 advisory, DPDP compliance, SOC 2 readiness, phishing awareness workshops or board oversight — let's begin with a consultation."
+        primaryLabel="Schedule a Security Assessment"
         primaryHref="/contact"
-        secondaryLabel="View All Services"
+        secondaryLabel="View Full Practice Areas"
         secondaryHref="/services"
       />
     </>

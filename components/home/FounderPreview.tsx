@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Award, Users } from "lucide-react";
 
 const creds = [
-  { icon: BookOpen, label: "Published Author",      desc: "3 books on quality, governance and excellence" },
-  { icon: Award,    label: "Corporate Director",    desc: "Certified independent director & board advisor" },
+  { icon: BookOpen, label: "Published Author",      desc: "3 books on quality, governance and business excellence" },
+  { icon: Award,    label: "Corporate Director",    desc: "Certified independent director & strategic board advisor" },
   { icon: Users,    label: "30+ Years Experience",  desc: "100+ organisations transformed worldwide" },
 ];
 
@@ -19,7 +19,7 @@ export default function FounderPreview() {
       <div className="container-xl">
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
-          {/* Left: portrait */}
+          {/* Left: portrait / emblem */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -31,23 +31,28 @@ export default function FounderPreview() {
             <div className="absolute inset-0 grid-bg-dark opacity-25" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
               <div style={{
-                width: 64, height: 64, borderRadius: 18, background: "#FF1A1A",
+                width: 68, height: 68, borderRadius: 18, background: "#FF1A1A",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 boxShadow: "0 8px 32px rgba(255,26,26,0.4)", position: "relative",
               }}>
-                <span className="text-white font-black" style={{ fontSize: 26 }}>A</span>
+                <span className="text-white font-bold" style={{ fontSize: 28, fontFamily: "var(--font-serif), 'Times New Roman', serif" }}>A</span>
               </div>
               <div className="text-center">
-                <div className="text-white font-bold" style={{ fontSize: 17 }}>Arun Hariharan</div>
-                <div className="text-white/40 font-medium" style={{ fontSize: 12, marginTop: 4 }}>
+                <div
+                  className="text-white font-bold"
+                  style={{ fontSize: 20, fontFamily: "var(--font-serif), 'Times New Roman', serif" }}
+                >
+                  Arun Hariharan
+                </div>
+                <div className="text-white/45 font-medium mt-1" style={{ fontSize: 13 }}>
                   Founder, The CPi Coach
                 </div>
               </div>
               <div className="flex flex-wrap justify-center gap-2 px-8">
-                {["Author","Director","Advisor","Coach"].map((t) => (
+                {["Author", "Corporate Director", "Board Advisor", "Executive Coach"].map((t) => (
                   <span key={t} style={{
-                    padding: "4px 10px", borderRadius: 999, fontSize: 11, fontWeight: 600,
-                    border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)",
+                    padding: "4px 12px", borderRadius: 999, fontSize: 11, fontWeight: 600,
+                    border: "1px solid rgba(255,255,255,0.12)", color: "rgba(255,255,255,0.55)",
                   }}>{t}</span>
                 ))}
               </div>
@@ -71,18 +76,18 @@ export default function FounderPreview() {
             <h2 className="section-heading text-[#0A0A0A] mb-2">
               Arun <span style={{ color: "#FF1A1A" }}>Hariharan.</span>
             </h2>
-            <div className="font-semibold mb-6" style={{ fontSize: 16, color: "rgba(10,10,10,0.4)" }}>
+            <div className="font-semibold mb-6" style={{ fontSize: 16, color: "rgba(10,10,10,0.45)" }}>
               Founder · The CPi Coach
             </div>
 
             <p className="body-text mb-8" style={{ maxWidth: 500 }}>
               Globally recognised authority in business excellence, corporate governance
-              and information security. For over 30 years, Arun has guided more than 100
+              and cybersecurity. For over 30 years, Arun has guided more than 100
               organisations to achieve transformational results through rigorous, human-centred
-              leadership.
+              leadership and strategic governance.
             </p>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 36 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 32 }}>
               {creds.map((c, i) => {
                 const Icon = c.icon;
                 return (
@@ -94,19 +99,19 @@ export default function FounderPreview() {
                     transition={{ delay: i * 0.08 }}
                     style={{
                       display: "flex", alignItems: "center", gap: 14,
-                      padding: "14px 16px",
+                      padding: "14px 18px",
                       borderRadius: 14,
-                      border: "1px solid rgba(10,10,10,0.06)",
+                      border: "1px solid rgba(10,10,10,0.07)",
                       transition: "all 0.18s",
                     }}
                     onMouseEnter={(e) => {
                       const el = e.currentTarget;
-                      el.style.borderColor = "rgba(255,26,26,0.18)";
-                      el.style.background = "rgba(255,26,26,0.025)";
+                      el.style.borderColor = "rgba(255,26,26,0.22)";
+                      el.style.background = "rgba(255,26,26,0.02)";
                     }}
                     onMouseLeave={(e) => {
                       const el = e.currentTarget;
-                      el.style.borderColor = "rgba(10,10,10,0.06)";
+                      el.style.borderColor = "rgba(10,10,10,0.07)";
                       el.style.background = "transparent";
                     }}
                   >
@@ -114,13 +119,16 @@ export default function FounderPreview() {
                       width: 36, height: 36, borderRadius: 10, flexShrink: 0,
                       background: "rgba(10,10,10,0.05)",
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      color: "rgba(10,10,10,0.45)",
+                      color: "rgba(10,10,10,0.5)",
                     }}>
                       <Icon size={16} />
                     </div>
                     <div>
-                      <div style={{ fontSize: 14, fontWeight: 700, color: "#0A0A0A" }}>{c.label}</div>
-                      <div style={{ fontSize: 12, color: "rgba(10,10,10,0.4)", marginTop: 2 }}>{c.desc}</div>
+                      <div style={{
+                        fontSize: 15, fontWeight: 700, color: "#0A0A0A",
+                        fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                      }}>{c.label}</div>
+                      <div style={{ fontSize: 13, color: "rgba(10,10,10,0.5)", marginTop: 2 }}>{c.desc}</div>
                     </div>
                   </motion.div>
                 );
@@ -136,7 +144,10 @@ export default function FounderPreview() {
                 marginBottom: 28,
               }}
             >
-              <p className="font-bold text-[#0A0A0A]" style={{ fontSize: 18, lineHeight: 1.4, fontStyle: "italic" }}>
+              <p className="font-bold text-[#0A0A0A]" style={{
+                fontSize: 19, lineHeight: 1.45, fontStyle: "italic",
+                fontFamily: "var(--font-serif), 'Times New Roman', serif",
+              }}>
                 &ldquo;Improvement is not an initiative.{" "}
                 <span style={{ color: "#FF1A1A" }}>It is a culture.&rdquo;</span>
               </p>
@@ -146,7 +157,7 @@ export default function FounderPreview() {
               href="/about"
               className="inline-flex items-center gap-2 font-semibold group"
               style={{
-                padding: "12px 24px", borderRadius: 999,
+                padding: "13px 26px", borderRadius: 999,
                 background: "#0A0A0A", color: "#fff",
                 fontSize: 14, textDecoration: "none",
                 transition: "background 0.2s",
@@ -154,7 +165,7 @@ export default function FounderPreview() {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#FF1A1A"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#0A0A0A"; }}
             >
-              Meet Arun
+              Read Full Founder Profile &amp; Career Journey
               <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform" />
             </Link>
           </motion.div>

@@ -24,20 +24,20 @@ export default function InsightsPreview() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">Insights</span>
+              <span className="label-text text-[#FF1A1A]">Articles &amp; Thought Leadership</span>
             </div>
             <h2 className="section-heading text-[#0A0A0A]">
-              Thinking for <span style={{ color: "#FF1A1A" }}>Leaders.</span>
+              Articles by <span style={{ color: "#FF1A1A" }}>Arun Hariharan.</span>
             </h2>
           </div>
           <Link
-            href="/insights"
+            href="/articles"
             className="inline-flex items-center gap-1.5 font-semibold flex-shrink-0"
             style={{ fontSize: 14, color: "#0A0A0A", textDecoration: "none" }}
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#FF1A1A"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#0A0A0A"; }}
           >
-            View All Insights
+            View All Articles
             <ArrowUpRight size={15} />
           </Link>
         </motion.div>
@@ -83,24 +83,37 @@ export default function InsightsPreview() {
                 }}>
                   {article.category}
                 </span>
-                <h3 className="font-black text-[#0A0A0A] leading-snug mb-3" style={{ fontSize: 15, flexGrow: 1 }}>
+                <h3
+                  className="font-bold text-[#0A0A0A] leading-snug mb-3"
+                  style={{
+                    fontSize: 17,
+                    fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                    flexGrow: 1,
+                  }}
+                >
                   {article.title}
                 </h3>
-                <p style={{ fontSize: 13, lineHeight: 1.65, color: "rgba(10,10,10,0.4)", marginBottom: 20 }}>
+                <p style={{
+                  fontSize: 14,
+                  lineHeight: 1.65,
+                  color: "rgba(10,10,10,0.5)",
+                  marginBottom: 20,
+                  fontFamily: "var(--font-serif), 'Times New Roman', serif",
+                }}>
                   {article.excerpt}
                 </p>
                 <div className="flex items-center justify-between">
-                  <span style={{ fontSize: 11, color: "rgba(10,10,10,0.3)", fontWeight: 500 }}>
+                  <span style={{ fontSize: 12, color: "rgba(10,10,10,0.4)", fontWeight: 500 }}>
                     {article.readTime} · {article.date}
                   </span>
-                  <Link href={`/insights/${article.slug}`}
+                  <Link href={`/articles/${article.slug}`}
                     style={{
-                      width: 30, height: 30, borderRadius: "50%",
+                      width: 32, height: 32, borderRadius: "50%",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       background: `${article.accent}12`, color: article.accent,
                       textDecoration: "none",
                     }}>
-                    <ArrowUpRight size={13} />
+                    <ArrowUpRight size={14} />
                   </Link>
                 </div>
               </div>

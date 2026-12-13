@@ -2,15 +2,37 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { TrendingUp, Award, Shield, Users, BookOpen, Lightbulb, ArrowRight } from "lucide-react";
+import { ShieldCheck, Users, TrendingUp, Award, FileSearch, ArrowRight, BookOpen, ShieldAlert } from "lucide-react";
 
-const services = [
-  { icon: TrendingUp, label: "Business Excellence",    desc: "Drive continuous improvement across operations, quality and performance." },
-  { icon: Award,      label: "Lean Six Sigma",         desc: "Eliminate waste and reduce variation with proven methodology." },
-  { icon: Users,      label: "Corporate Governance",   desc: "Strengthen board effectiveness and strategic governance structures." },
-  { icon: Shield,     label: "Executive Coaching",     desc: "One-on-one coaching for C-suite and senior leaders." },
-  { icon: BookOpen,   label: "ISO Consulting",         desc: "ISO 9001, 14001, 27001 advisory and audit support." },
-  { icon: Lightbulb,  label: "Knowledge Management",   desc: "Capture and leverage organisational knowledge for competitive advantage." },
+// Flow: a) Cybersecurity & GRC, b) Corporate Governance, c) Business Excellence
+const servicePillars = [
+  {
+    no: "01",
+    icon: ShieldAlert,
+    category: "Cybersecurity & GRC",
+    subtitle: "Core Practice · Board-Level Resilience",
+    desc: "Protecting business value with ISO 27001 advisory, SOC 2 readiness, DPDP 2023 compliance, independent audits and GRC frameworks.",
+    href: "/cybersecurity",
+    featured: true,
+  },
+  {
+    no: "02",
+    icon: Users,
+    category: "Corporate Governance",
+    subtitle: "Board Advisory & C-Suite Coaching",
+    desc: "Elevating board effectiveness, independent directorship, governance committee design, and one-on-one executive transformation coaching.",
+    href: "/services#governance",
+    featured: false,
+  },
+  {
+    no: "03",
+    icon: TrendingUp,
+    category: "Business Excellence",
+    subtitle: "Continuous Permanent Improvement",
+    desc: "Embedding a permanent culture of quality, Lean Six Sigma, Balanced Scorecards, systematic innovation and organizational knowledge management.",
+    href: "/services#excellence",
+    featured: false,
+  },
 ];
 
 export default function ServicesPreview() {
@@ -30,10 +52,10 @@ export default function ServicesPreview() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <div style={{ width: 28, height: 1, background: "#FF1A1A" }} />
-              <span className="label-text text-[#FF1A1A]">What We Do</span>
+              <span className="label-text text-[#FF1A1A]">Three Practice Pillars</span>
             </div>
             <h2 className="section-heading text-[#0A0A0A]">
-              Services Built for <span style={{ color: "#FF1A1A" }}>Excellence.</span>
+              Transformation Across <span style={{ color: "#FF1A1A" }}>Three Pillars.</span>
             </h2>
           </div>
           <Link
@@ -43,83 +65,94 @@ export default function ServicesPreview() {
             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = "#FF1A1A"; }}
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = "#0A0A0A"; }}
           >
-            View All Services
+            View Full Services Catalogue
             <ArrowRight size={15} />
           </Link>
         </motion.div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-40px" }}
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.07 } } }}
-          style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(240px,100%), 1fr))", gap: 20 }}
-        >
-          {services.map((svc) => {
-            const Icon = svc.icon;
+        {/* 3 Pillars in strict order: Cybersecurity GRC -> Governance -> Business Excellence */}
+        <div className="grid md:grid-cols-3 gap-6">
+          {servicePillars.map((pillar, i) => {
+            const Icon = pillar.icon;
             return (
               <motion.div
-                key={svc.label}
-                variants={{
-                  hidden:  { opacity: 0, y: 20 },
-                  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-                }}
+                key={pillar.category}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="group card-hover"
                 style={{
-                  padding: 24, borderRadius: 20,
-                  border: "1px solid rgba(10,10,10,0.07)",
-                  background: "#fff", position: "relative", overflow: "hidden",
-                  cursor: "default",
+                  padding: "32px 28px",
+                  borderRadius: 24,
+                  border: pillar.featured ? "1.5px solid rgba(255,26,26,0.3)" : "1px solid rgba(10,10,10,0.08)",
+                  background: pillar.featured ? "rgba(255,26,26,0.015)" : "#fff",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  position: "relative",
+                  overflow: "hidden",
                 }}
               >
-                <div className="absolute top-0 left-0 right-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-                  style={{ height: 2, background: "#FF1A1A", borderRadius: "20px 20px 0 0" }} />
-                <div style={{
-                  width: 44, height: 44, borderRadius: 12, marginBottom: 16,
-                  background: "rgba(255,26,26,0.08)",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  color: "#FF1A1A",
-                }}>
-                  <Icon size={20} />
+                <div
+                  className="absolute top-0 left-0 right-0"
+                  style={{
+                    height: 3,
+                    background: pillar.featured ? "#FF1A1A" : "transparent",
+                    transition: "background 0.2s",
+                  }}
+                />
+
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div style={{
+                      width: 48, height: 48, borderRadius: 14,
+                      background: pillar.featured ? "rgba(255,26,26,0.1)" : "rgba(10,10,10,0.05)",
+                      display: "flex", alignItems: "center", justifyContent: "center",
+                      color: pillar.featured ? "#FF1A1A" : "#0A0A0A",
+                    }}>
+                      <Icon size={22} />
+                    </div>
+                    <span className="label-text text-[#0A0A0A]/35">Pillar {pillar.no}</span>
+                  </div>
+
+                  <div className="text-xs font-bold text-[#FF1A1A] uppercase tracking-wider mb-1">
+                    {pillar.subtitle}
+                  </div>
+                  <h3
+                    className="font-bold text-[#0A0A0A] mb-3"
+                    style={{
+                      fontFamily: "var(--font-serif), 'Times New Roman', Times, serif",
+                      fontSize: 22,
+                      lineHeight: 1.25,
+                    }}
+                  >
+                    {pillar.category}
+                  </h3>
+                  <p
+                    className="body-text mb-6"
+                    style={{ fontSize: 15, lineHeight: 1.7 }}
+                  >
+                    {pillar.desc}
+                  </p>
                 </div>
-                <div className="card-title text-[#0A0A0A] mb-2">{svc.label}</div>
-                <div className="card-body">{svc.desc}</div>
+
+                <Link
+                  href={pillar.href}
+                  className="inline-flex items-center gap-2 font-bold group-hover:translate-x-1 transition-transform"
+                  style={{
+                    fontSize: 14,
+                    color: pillar.featured ? "#FF1A1A" : "#0A0A0A",
+                    textDecoration: "none",
+                  }}
+                >
+                  Explore Pillar Details
+                  <ArrowRight size={14} />
+                </Link>
               </motion.div>
             );
           })}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center mt-12"
-        >
-          <Link
-            href="/services"
-            className="inline-flex items-center gap-2 font-semibold"
-            style={{
-              padding: "13px 28px", borderRadius: 999,
-              border: "1.5px solid rgba(10,10,10,0.12)",
-              color: "#0A0A0A", fontSize: 15, textDecoration: "none",
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "rgba(10,10,10,0.35)";
-              el.style.background = "rgba(10,10,10,0.03)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget as HTMLElement;
-              el.style.borderColor = "rgba(10,10,10,0.12)";
-              el.style.background = "transparent";
-            }}
-          >
-            View All Services
-            <ArrowRight size={16} />
-          </Link>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

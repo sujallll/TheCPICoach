@@ -7,11 +7,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const navItems = [
-  { label: "Home",     href: "/"         },
-  { label: "Services", href: "/services" },
-  { label: "About",    href: "/about"    },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact",  href: "/contact"  },
+  { label: "Home",          href: "/"             },
+  { label: "Cybersecurity", href: "/cybersecurity"},
+  { label: "Services",       href: "/services"     },
+  { label: "About",         href: "/about"        },
+  { label: "Articles",      href: "/articles"     },
+  { label: "Contact",       href: "/contact"      },
 ];
 
 export default function Navbar() {
@@ -19,8 +20,10 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open,     setOpen]     = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href + "/");
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -42,13 +45,13 @@ export default function Navbar() {
         className="relative flex items-center justify-between transition-all duration-500"
         style={{
           width: "92%",
-          maxWidth: 1300,
-          height: 64,
+          maxWidth: 1320,
+          height: 66,
           borderRadius: 999,
           paddingLeft: 20,
           paddingRight: 20,
           background: scrolled ? "rgba(10,10,10,0.98)" : "rgba(10,10,10,0.92)",
-          border: "1px solid rgba(255,255,255,0.07)",
+          border: "1px solid rgba(255,255,255,0.08)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
           boxShadow: scrolled ? "0 8px 40px rgba(0,0,0,0.4)" : "none",
@@ -60,20 +63,20 @@ export default function Navbar() {
             src="/cpi_coach_logo.png"
             alt="The CPi Coach"
             style={{
-              height: 38,
+              height: 40,
               width: "auto",
               objectFit: "contain",
               display: "block",
               transition: "opacity 0.2s",
             }}
-            className="group-hover:opacity-80"
+            className="group-hover:opacity-85"
           />
         </Link>
 
         {/* Desktop nav — absolutely centered */}
         <nav
           className="hidden lg:flex items-center absolute left-1/2 -translate-x-1/2"
-          style={{ gap: 2 }}
+          style={{ gap: 4 }}
         >
           {navItems.map((item) => {
             const active = isActive(item.href);
@@ -84,11 +87,11 @@ export default function Navbar() {
                 style={{
                   padding: "7px 16px",
                   borderRadius: 999,
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: active ? "#fff" : "rgba(255,255,255,0.48)",
+                  fontSize: 14,
+                  fontWeight: active ? 600 : 500,
+                  color: active ? "#fff" : "rgba(255,255,255,0.55)",
                   border: active ? "1.5px solid rgba(255,255,255,0.28)" : "1.5px solid transparent",
-                  background: active ? "rgba(255,255,255,0.06)" : "transparent",
+                  background: active ? "rgba(255,255,255,0.08)" : "transparent",
                   transition: "all 0.18s ease",
                   whiteSpace: "nowrap",
                   textDecoration: "none",
@@ -97,7 +100,7 @@ export default function Navbar() {
                   if (!active) (e.currentTarget as HTMLElement).style.color = "#fff";
                 }}
                 onMouseLeave={(e) => {
-                  if (!active) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.48)";
+                  if (!active) (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.55)";
                 }}
               >
                 {item.label}
@@ -112,7 +115,7 @@ export default function Navbar() {
             href="/contact"
             className="hidden md:inline-flex items-center font-bold whitespace-nowrap"
             style={{
-              padding: "9px 20px",
+              padding: "9px 22px",
               borderRadius: 999,
               fontSize: 13,
               background: "#FF1A1A",
@@ -135,7 +138,7 @@ export default function Navbar() {
             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "transparent"; }}
             aria-label={open ? "Close menu" : "Open menu"}
           >
-            {open ? <X size={18} /> : <Menu size={18} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -174,9 +177,9 @@ export default function Navbar() {
                       display: "flex", alignItems: "center",
                       padding: "12px 16px",
                       borderRadius: 12,
-                      fontSize: 14, fontWeight: active ? 700 : 500,
-                      color: active ? "#fff" : "rgba(255,255,255,0.55)",
-                      background: active ? "rgba(255,255,255,0.06)" : "transparent",
+                      fontSize: 15, fontWeight: active ? 700 : 500,
+                      color: active ? "#fff" : "rgba(255,255,255,0.65)",
+                      background: active ? "rgba(255,255,255,0.08)" : "transparent",
                       textDecoration: "none",
                       transition: "all 0.15s",
                     }}

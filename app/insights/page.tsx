@@ -1,12 +1,5 @@
-import type { Metadata } from "next";
-import InsightsPage from "./InsightsPage";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Insights",
-  description:
-    "Articles, perspectives and practical guidance on business excellence, corporate governance and cybersecurity from Arun Hariharan.",
-};
-
-export default function Page() {
-  return <InsightsPage />;
+export default function InsightsRedirect() {
+  redirect("/articles");
 }
